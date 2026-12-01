@@ -63,47 +63,54 @@ neighbourhood_price_per_sq_ft <- central_data_with_eras %>%
 ```
 
 
+## Research Focus 
+
+To determine the strength of correlation between the response variable of house sale price, and various explanatory variables including neighbourhood, size, quality, era and structural features.
+
 ## Research Question
 
-Research Question
 Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more influential at determining sale price? 
 
 Sub questions:
-1) Is the relationship between quality / condition and price negligible or significant?
 
-2) Does the period of remodelling and original construction heave great significance on sale price?
+1) To what extent do structural characteristics play a prominent role in determining sale price?
 
-3) To what extent do structural characteristics play a prominent role in determining sale price in Iowa (e.g. house style and area)?
+2) Is the relationship between quality of build, condition and price negligible or significant?
 
-Research Focus 
-Our focus for researching this particular dataset is to determine the strength of a correlation between the response variable of house sale price, and various explanatory variables including but not limited to house style, area and period of remodelling.
+3) Does the period of remodelling and original construction have significant impact on sale price?
 
 ## Data
-Include a citation for your data. 
-See http://libraryguides.vu.edu.au/c.php?g=386501&p=4347840 for guidance on proper citation for datasets. 
-If you got your data off the web, make sure to state the retrieval date.
 
+De Cock, Dean, "Ames, Iowa: Alternative to the Boston housing data as an end of semester regression project." Journal of Statistics Education 19.3 (2011), Accessed 30th October, 2026, from https://www.openintro.org/data/index.php?data=ames
 
-Data description 
-Our analysis explores the House prices data (collected between 2006 and 2010) which is a dataset, accessed on 30/10/26, consisting of 82 variables and 2930 observations. These variables include the prices of houses sold in Iowa along with their various features, such as basement quality, in addition to structural characteristics stories and overall quality, across different residential areas. The vast spread of data is highly beneficial for providing us with insight into both qualitative and quantitative factors in influencing house prices in Iowa during this period. Thus, enabling us to scale down the data into fewer of both qualitative and quantitative variables (with respect to our question). 
+The data set contains information from the Ames Assessor's Office used in computing assessed values for individual residential properties sold in Ames, IA from 2006 to 2010, consisting of 82 variables and 2930 observations. These variables include the prices of houses sold in Iowa along with properties’ various qualitative and quantitative features. 
 
-Methodology 
-Initially, it was determined most vital to clean the dataset. Our first step for this was to narrow down the location into just the central area using the filter function. We took effort to avoid removing columns unnecessarily as to avoid a bias in our results which would present if other variables i.e. basement quality were deceivingly insignificant. Thereby, as we had not fully confirmed out question, and subsequently concluded our reading on the area of focus, we chose to keep the columns as originally presented. Though, as recommended by the data publishers we did remove a row including an outlier to minimise the possibility of inaccurate interpretations during our initial exploration. The data, in regards to our specific area of focus, did not require extensive cleaning, rather our tidying involved mutating the overwhelmingly large data into smaller specific columns which would allow us to easily interpret the information and allow for efficient comparisons. For example, we transformed the “year built” into general periods i.e. Interwar. As a result, this enabled us to form our research question of: “Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more influential in dtermining sale price?”, our chosen approach was to divide this broad question into three sub questions: 1) Is the relationship between quality / condition and price negligible or significant?
-2) Does the period of remodelling and orginal construction heave great significance on sale price?
-3) What is the role of structural characteristics in determining sale price in Iowa (ie house style - stories, area etc.)? Creating relevant visualisations for these sub questions was crucial in our analysis as it not only strengthened our initial understanding of these variables, but reinforced the dominant ideas displayed across these visualisations. For example, we were able to hypothesise from our these visualisations that size is not necessarily the most influential factor in influencing prices of houses sold in Iowa during this time. 
+## Methodology 
 
-*data citation here*
+Our first step was to clean the data and filter the neighbourhoods into just the central area, which we established using a map and AI to help narrow down an area of focus. We took effort to avoid removing columns unnecessarily as to avoid a bias in our results and avoiding ignoring important explanatory variables.
 
-## Findings
+As recommended by the data publishers we removed a row including an outlier to minimise the possibility of inaccurate interpretations during our initial exploration. 
 
-Initial Exploration & Findings
+Following this, we mutated and filtered the overwhelmingly large data to allow for more understandable interpretation and allow for efficient comparisons. For example, we grouped observations by era of building and remodelling, as well as adding a variable to interpret price per square foot of area. We also changed the variable types of some numerical data into characters to further simplify visualisations. 
 
-We stared with visual analyses of how the Prices of Houses in Amez are  affected by different factors:
- 
-Graph 1) Price of houses by Era Built:
-The median/ average of victorian & gilded age is the lowest which means the average prices of houses in the Victorian and Gilded age is lower than any other Era but only marginally in comparison to interwar and post war but more prominently in comparison to 20th century & modern. Victorian & gilded age have more significant extreme price variety, while post war has least extreme price variety, 20th century & modern has overall highest average, average across all eras is less than/ equal to $200,000, 20th century & modern has no extremes.
+We then moved on to creating relevant visualisations for our sub questions before modelling and combining these questions to reach our broad conclusions.
+
+## Exploration, Visualisation and Findings 
+
+# Prices of Houses by Neighbourhood 
+
+From thew graph we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range. Interestingly, Old Town also displays the widest range of prices, containing both the highest and lowest extreme values, suggesting considerable variation in house prices within the neighbourhood.
 
 ```{r echo=FALSE}
+
+central_data_with_eras %>%
+     ggplot(aes(x = Neighborhood, y = price_k)) +
+     geom_boxplot(fill = "skyblue") +
+ labs(title = "Price of Houses by Neighbourhood",
+        x = "Neighbourhood",
+        y = "Price in Thousands $") +
+   theme_minimal()
+
 central_data_with_eras %>%
   ggplot(aes(x = era_built, y = price_k)) +
   geom_boxplot(fill = "forestgreen") +
@@ -151,13 +158,7 @@ central_data_with_eras %>%
 From thew graph we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range. Interestingly, Old Town also displays the widest range of prices, containing both the highest and lowest extreme values, suggesting considerable variation in house prices within the neighbourhood.
 
 ```{r echo=FALSE}
-central_data_with_eras %>%
-     ggplot(aes(x = Neighborhood, y = price_k)) +
-     geom_boxplot(fill = "skyblue") +
- labs(title = "Price of Houses by Neighbourhood",
-        x = "Neighbourhood",
-        y = "Price in Thousands $") +
-   theme_minimal()
+
 ```
 
 
