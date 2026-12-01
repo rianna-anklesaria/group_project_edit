@@ -4,7 +4,7 @@
     <title>Ames House Prices</title>
     <meta charset="utf-8" />
     <meta name="author" content="Hannah Ladbrook, Hannah Rae, Rianna Anklesaria" />
-    <meta name="date" content="2026-11-26" />
+    <meta name="date" content="2026-12-01" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
   </head>
@@ -25,7 +25,7 @@ class: center, middle, inverse, title-slide
 ### University of Edinburgh
 ]
 .date[
-### 2026-11-26
+### 2026-12-01
 ]
 
 ---
@@ -50,102 +50,65 @@ class: center, middle, inverse, title-slide
 }
 &lt;/style&gt;
 ```
+ 
+Data Description
+Dataset: Ames Housing Data (collected between 2006-2010)
+Time period: 1890–2010
+Size: 2,930 observations and 82 variables
+Data includes: Sale prices, residential areas, basement quality, house size, number of stories 
+and overall quality
+Variable types: Both qualitative and quantitative
+Purpose: To investigate the factors influencing house sale prices in central Ames, Iowa
 
-class: center, middle
+Research Question 
 
-## Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more influential at determining sale price?
+Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more
+influential at determining sale price?
+
+1) To what extent do structural characteristics play a prominent role in determining sale price in
+Iowa (e.g. house style and area)?
+2) Is the relationship between quality / condition and price negligible or significant?
+
+--- 
+Initial Explorartion
+We started by creating visual analysis of different factors which seems influential and effected house prices. Later determining it is not as influential. Such as basement quality, period of remiodelling and period built.
+
+
+Research Methodology 
+We filtered the dataset to central Ames, Iowa
+Retained original variables to minimise bias
+Removed one recommended outlier
+Grouped variables into meaningful categories (e.g. construction periods)
+Developed two sub-questions on quality, construction periods and structural characteristics
+Used visualisations to identify patterns and investigate factors influencing sale prices
+It was recommended by the researcher of the dataset that we remove 5 outliers from the dataset for the purpose of investigation but for the purpose of presentation it said to avoid deleting entries unecessarily without addressing them
+upon inspection we found that there was only 1 outlier in our specific area of focus so we made the
+decision to filter it out and instead acknowledge the removal of the outlier in our ethics 
+---
+
+# 
+
+
 
 ---
 
-class: inverse, center, middle
-
-# Section title
-
----
-
-# Hello World
-
-- Click the `Knit` button to compile your presentation
-
-- Make sure to commit and push all resulting files to your GitHub repo
-
----
-
-class: inverse, middle, center
-
-# Using xaringan
-
----
-
-# xaringan
-
-- The presentation is created using the `xaringan` package
-
-- Use `---` to separate slides and `--` for incremental builds
-
---
-
-- Like this
-
----
-
-# Layouts
-
-You can use plain text
-
-- or bullet points
-
-.pull-left[
-or text in two columns `\(^*\)`
-]
-.pull-right[
-- like
-- this
-]
-
-.footnote[
-[*] And add footnotes
-]
-
----
-
-# Code
-
-
-``` r
-# a boring regression
-model &lt;- lm(dist ~ speed, data = cars)
-tidy(model)
+# Subquestion 1 To what extent do structural characteristics play a prominent role in determining sale price in Iowa?
+Area, Price and Neighbourhood are the structural characteristics we are looking at. 
+Graph 1: Shows the line of best fit. The considerable spread around the line of best fit suggests that area is not the sole determinant of price.
+Graph 2: It is a Point Segment Graph. It shows median price  per squarefoot in each neighbourhood.Buyers pay a relatively high rate per square ft (seems that because small area houses nearby central Ames have a higher sale price per square ft area).
 ```
+# Subquestion 2 Is the relationship between quality / condition and price negligible or significant?
+Graph 1 : Relationship between House prices,Quality and Condition. There is a clear positive correlation between a house’s overall quality rating and its selling price. Properties rated between 3 and 6 (out of 10) have relatively similar median prices and data distributions.Those rated above 7 generally sell for considerably more. Houses rated 10 sold for $475,000, compared with just $12,000 for those rated 2
+Garph 2 : House Price by Quality(and neighbourhood). A clear relationship is exemplified in this graph as two houses in the same neighbourhood of Old Town, with different ratings are sold for very different prices.Crawford and college creek continue to show higher prices than other neighbourhoods where houses had the same quality rating.
 
-```
-## # A tibble: 2 × 5
-##   term        estimate std.error statistic  p.value
-##   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;
-## 1 (Intercept)   -17.6      6.76      -2.60 1.23e- 2
-## 2 speed           3.93     0.416      9.46 1.49e-12
-```
-
-``` r
-glance(model)
-```
-
-```
-## # A tibble: 1 × 12
-##   r.squared adj.r.squared sigma statistic  p.value    df logLik   AIC   BIC
-##       &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-## 1     0.651         0.644  15.4      89.6 1.49e-12     1  -207.  419.  425.
-## # ℹ 3 more variables: deviance &lt;dbl&gt;, df.residual &lt;int&gt;, nobs &lt;int&gt;
-```
-
----
-
-# Plots
+# Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more
+influential at determining sale price?
+Graph 1: Prices of Houses by Neighbourhood. From thew graph we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range. 
+Linear Regression Model: A multiple linear regression model has been selected as we aim to analyse both categorical and continuous variables and their inferential relationships.
 
 
-
-&lt;img src="presentation_files/figure-html/plot-iris-1.png" alt="" width="80%" /&gt;
-
+Conclusion
+Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. Overall, for houses in College Creek and Crawford, their location (neighbourhood) alone appeared to drive up their selling price, while in other neighbourhoods, the factor of quality was more influential in determining their selling prices. 
 ---
 
 ## Plot and text
@@ -155,7 +118,7 @@ glance(model)
 - goes here
 ]
 .pull-right[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-3-1.png" alt="" width="100%" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-4-1.png" alt="" width="100%" /&gt;
 ]
 
 ---
@@ -244,7 +207,7 @@ background-size: contain
 You can write LaTeX math expressions inside a pair of dollar signs, e.g. &amp;#36;\alpha+\beta$ renders `\(\alpha+\beta\)`. You can use the display style with double dollar signs:
 
 ```
-`$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$`
+$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$
 ```
 
 `$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$`

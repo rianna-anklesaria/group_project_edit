@@ -40,8 +40,42 @@ knitr::opts_chunk$set(fig.retina = 3, dpi = 300, fig.width = 6, fig.asp = 0.618,
 
 ```{r load-data, include=FALSE}
 # Load your data here
+
 library(readr)
 House_data_iowa <-read_csv("House data iowa.csv")
+
+central_area_data <- House_data_iowa %>%
+  filter(Neighborhood == c("SWISU", "BrkSide", "CollgCr", "Crawfor", "Edwards", "IDOTRR", "OldTown"))
+view(central_area_data)
+which(is.na(central_area_data), arr.ind = T)
+
+central_area_data <- central_area_data %>% filter(area < 4000)
+
+central_data_with_eras <- central_area_data %>%
+  mutate(
+    era_built = case_when(
+      Year.Built < 1913 ~ "Victorian and Gilded age",
+      Year.Built > 1913 & Year.Built <= 1945 ~ "Interwar",
+      Year.Built > 1945 & Year.Built < 1980 ~ "Post-war",
+      Year.Built >= 1980 ~ "20th century or modern"
+    ), 
+    era_remodelled = case_when(
+      Year.Remod.Add < 1960 ~ "1950s",
+      Year.Remod.Add >= 1960 & Year.Remod.Add < 1980 ~ "1960s and 1970s",
+      Year.Remod.Add >= 1980 & Year.Remod.Add < 2000 ~ "1980s and 1990s",
+      Year.Remod.Add >= 2000 ~ "2000s"
+    )
+  )
+central_data_with_eras <- central_data_with_eras %>%
+  mutate(price_k = price/1000)
+central_data_with_eras$Overall.Qual <- as.character(central_data_with_eras$Overall.Qual) 
+central_data_with_eras$Overall.Qual <- factor(central_data_with_eras$Overall.Qual, levels = c("2", "3", "4", "5", "6", "7", "8", "9", "10"))
+central_data_with_eras$Overall.Cond <- as.character(central_data_with_eras$Overall.Cond) 
+central_data_with_eras <- central_data_with_eras %>% 
+  mutate(price_per_sq_ft = price_k / area)
+neighbourhood_price_per_sq_ft <- central_data_with_eras %>%
+  group_by(Neighborhood) %>%
+  summarise(median_price_per_sq_ft = median(price_per_sq_ft, na.rm = TRUE))
 
 
 ```
@@ -59,94 +93,66 @@ style_xaringan(
 }
 ```
 ```
+ 
+Data Description
+Dataset: Ames Housing Data (collected between 2006-2010)
+Time period: 1890–2010
+Size: 2,930 observations and 82 variables
+Data includes: Sale prices, residential areas, basement quality, house size, number of stories 
+and overall quality
+Variable types: Both qualitative and quantitative
+Purpose: To investigate the factors influencing house sale prices in central Ames, Iowa
 
-class: center, middle
+Research Question 
 
-## Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more influential at determining sale price?
+Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more
+influential at determining sale price?
+
+1) To what extent do structural characteristics play a prominent role in determining sale price in
+Iowa (e.g. house style and area)?
+2) Is the relationship between quality / condition and price negligible or significant?
+
+--- 
+Initial Explorartion
+We started by creating visual analysis of different factors which seems influential and effected house prices. Later determining it is not as influential. Such as basement quality, period of remiodelling and period built.
+
+
+Research Methodology 
+We filtered the dataset to central Ames, Iowa
+Retained original variables to minimise bias
+Removed one recommended outlier
+Grouped variables into meaningful categories (e.g. construction periods)
+Developed two sub-questions on quality, construction periods and structural characteristics
+Used visualisations to identify patterns and investigate factors influencing sale prices
+It was recommended by the researcher of the dataset that we remove 5 outliers from the dataset for the purpose of investigation but for the purpose of presentation it said to avoid deleting entries unecessarily without addressing them
+upon inspection we found that there was only 1 outlier in our specific area of focus so we made the
+decision to filter it out and instead acknowledge the removal of the outlier in our ethics 
+---
+
+# 
+
+
 
 ---
 
-class: inverse, center, middle
-
-# Section title
-
----
-
-# Hello World
-
-- Click the `Knit` button to compile your presentation
-
-- Make sure to commit and push all resulting files to your GitHub repo
-
----
-
-class: inverse, middle, center
-
-# Using xaringan
-
----
-
-# xaringan
-
-- The presentation is created using the `xaringan` package
-
-- Use `---` to separate slides and `--` for incremental builds
-
---
-
-- Like this
-
----
-
-# Layouts
-
-You can use plain text
-
-- or bullet points
-
-.pull-left[
-or text in two columns $^*$
-]
-.pull-right[
-- like
-- this
-]
-
-.footnote[
-[*] And add footnotes
-]
-
----
-
-# Code
-
-```{r boring-regression}
-# a boring regression
-model <- lm(dist ~ speed, data = cars)
-tidy(model)
-glance(model)
+# Subquestion 1 To what extent do structural characteristics play a prominent role in determining sale price in Iowa?
+Area, Price and Neighbourhood are the structural characteristics we are looking at. 
+Graph 1: Shows the line of best fit. The considerable spread around the line of best fit suggests that area is not the sole determinant of price.
+Graph 2: It is a Point Segment Graph. It shows median price  per squarefoot in each neighbourhood.Buyers pay a relatively high rate per square ft (seems that because small area houses nearby central Ames have a higher sale price per square ft area).
 ```
-
----
-
-# Plots
-
-```{r recode-species, echo = FALSE}
-# In this chunk I'm doing a bunch of analysis that I don't want to present 
-# in my slides. But I need the resulting data frame for a plot I want to present.
-iris_modified <- iris %>%
-  mutate(Species = fct_other(Species, keep = "setosa"))
+# Subquestion 2 Is the relationship between quality / condition and price negligible or significant?
+Graph 1 : Relationship between House prices,Quality and Condition. There is a clear positive correlation between a house’s overall quality rating and its selling price. Properties rated between 3 and 6 (out of 10) have relatively similar median prices and data distributions.Those rated above 7 generally sell for considerably more. Houses rated 10 sold for $475,000, compared with just $12,000 for those rated 2
+Garph 2 : House Price by Quality(and neighbourhood). A clear relationship is exemplified in this graph as two houses in the same neighbourhood of Old Town, with different ratings are sold for very different prices.Crawford and college creek continue to show higher prices than other neighbourhoods where houses had the same quality rating.
+```{r}
 ```
+# Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more
+influential at determining sale price?
+Graph 1: Prices of Houses by Neighbourhood. From thew graph we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range. 
+Linear Regression Model: A multiple linear regression model has been selected as we aim to analyse both categorical and continuous variables and their inferential relationships.
 
-```{r plot-iris, echo = FALSE}
-# Code hidden with echo = FALSE
-# Uses modified iris dataset from previous chunk
-# Play around with height and width until you're happy with the look
-ggplot(data = iris_modified, mapping = aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
-  geom_point() + 
-  theme_minimal() # theme options: https://ggplot2.tidyverse.org/reference/ggtheme.html
-```
 
+Conclusion
+Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. Overall, for houses in College Creek and Crawford, their location (neighbourhood) alone appeared to drive up their selling price, while in other neighbourhoods, the factor of quality was more influential in determining their selling prices. 
 ---
 
 ## Plot and text
