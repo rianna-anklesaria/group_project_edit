@@ -83,7 +83,7 @@ neighbourhood_price_per_sq_ft <- central_data_with_eras %>%
 
 ```{r include=FALSE}
 style_xaringan(
-  title_slide_background_image = "https://img.magnific.com/premium-vector/neighborhood-house-line-art-street-building-real-estate-architecture-apartment-facade-home-country-city-landscape-vector-illustration_352905-1366.jpg?w=2000"
+  title_slide_background_image = "https://static.vecteezy.com/system/resources/thumbnails/011/020/224/small_2x/abstract-dark-blue-modern-business-background-illustration-design-for-presentation-banner-cover-web-flyer-card-poster-wallpaper-texture-slide-magazine-and-powerpoint-free-vector.jpg"
 )
 ```
 
