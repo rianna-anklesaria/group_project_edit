@@ -85,14 +85,6 @@ neighbourhood_price_per_sq_ft <- central_data_with_eras %>%
 style_xaringan(
   title_slide_background_image = "https://img.magnific.com/premium-vector/neighborhood-house-line-art-street-building-real-estate-architecture-apartment-facade-home-country-city-landscape-vector-illustration_352905-1366.jpg?w=2000"
 )
-```{css, echo=FALSE}
-.title-slide h1,
-.title-slide h2,
-.title-slide h3,
-.title-slide p {
-  color: forestgreen !important;
-}
-```
 ```
 
 
@@ -151,6 +143,11 @@ central_data_with_eras %>%
 
 ####<small> Residual PLot</small>
 <small>The graph shows that the model of house prices versus area does have a relatively linear relationship. The points are fairly randomly scattered around the zero line suggesting other patterns are unlikely to be present and, if it was the focus of a predictive question, it is likely that the model could fairly accurately predict the price of a house based on its area in square footage.</small>
+
+```{r echo=FALSE, fig.width=9}
+include_graphics("img/plot.png")
+```
+
 
 ---
 ####<small>Point segment Graph</small> 
@@ -232,5 +229,6 @@ linear_reg() %>%
 
 ###Conclusion
 
-Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. Overall, for houses in College Creek and Crawford, their location (neighbourhood) alone appeared to drive up their selling price, while in other neighbourhoods, the factor of quality was more influential in determining their selling prices. 
+Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. Overall, for houses in College Creek and Crawford, their location (neighbourhood) alone appeared to drive up their selling price, while in other neighbourhoods, the factor of quality was more influential in determining their selling prices.
+
 
