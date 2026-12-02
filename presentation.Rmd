@@ -83,7 +83,7 @@ neighbourhood_price_per_sq_ft <- central_data_with_eras %>%
 
 ```{r include=FALSE}
 style_xaringan(
-  title_slide_background_image = "https://th.bing.com/th/id/OIP.A3-a8gIFOKv4L87WDmJAfAHaE8?w=217&h=180&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3"
+  title_slide_background_image = "https://img.magnific.com/premium-vector/neighborhood-house-line-art-street-building-real-estate-architecture-apartment-facade-home-country-city-landscape-vector-illustration_352905-1366.jpg?w=2000"
 )
 ```
 
@@ -139,6 +139,11 @@ central_data_with_eras %>%
   theme(plot.title = element_text(size = 10),
         plot.subtitle = element_text(size = 5))
 ```
+---
+
+####<small> Residual PLot</small>
+<small>The graph shows that the model of house prices versus area does have a relatively linear relationship. The points are fairly randomly scattered around the zero line suggesting other patterns are unlikely to be present and, if it was the focus of a predictive question, it is likely that the model could fairly accurately predict the price of a house based on its area in square footage.</small>
+
 ---
 ####<small>Point segment Graph</small> 
 <small>Shows median price  per  squarefoot in each neighbourhood. Buyers pay a relatively high rate per square ft (seems that because small area houses nearby central Ames have a higher sale price per square ft area).</small>
@@ -220,4 +225,4 @@ linear_reg() %>%
 ###Conclusion
 
 Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. Overall, for houses in College Creek and Crawford, their location (neighbourhood) alone appeared to drive up their selling price, while in other neighbourhoods, the factor of quality was more influential in determining their selling prices. 
----
+
