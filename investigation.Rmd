@@ -175,6 +175,21 @@ central_data_with_eras %>%
   theme_minimal()
 
 price_fit <- lm(price_k ~ area, data = central_data_with_eras)
+price_fit <- lm(price_k ~ area, data = central_data_with_eras)
+
+augmented_data <- augment(price_fit)
+
+p2 <- ggplot(augmented_data, aes(x = .fitted, y = .resid)) +
+  geom_point() +
+  geom_hline(yintercept = 0, linetype = "dashed", colour = "red") +
+  labs(
+    title = "Residual plot",
+    x = "Predicted price against Area",
+    y = "Residuals"
+  ) +
+  theme_minimal()
+
+p1 + p2
 
 augmented_data <- augment(price_fit)
 ggplot(augmented_data, aes(x = .fitted, y = .resid)) +
