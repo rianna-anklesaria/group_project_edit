@@ -113,6 +113,8 @@ Iowa (e.g. house style and area)?
 2) Is the relationship between quality / condition and price negligible or significant?
 
 --- 
+# Initial 
+class:inverse, center, middle
 Initial Explorartion
 We started by creating visual analysis of different factors which seems influential and effected house prices. Later determining it is not as influential. Such as basement quality, period of remiodelling and period built.
 

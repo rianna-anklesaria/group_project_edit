@@ -87,13 +87,7 @@ The data set contains information from the Ames Assessor's Office used in comput
 
 # Methodology 
 
-Our first step was to clean the data and filter the neighbourhoods into just the central area, which we established using a map and AI to help narrow down an area of focus. We took effort to avoid removing columns unnecessarily as to avoid a bias in our results and avoiding ignoring important explanatory variables.
-
-As recommended by the data publishers we removed a row including an outlier to minimise the possibility of inaccurate interpretations during our initial exploration. 
-
-Following this, we mutated and filtered the overwhelmingly large data to allow for more understandable interpretation and allow for efficient comparisons. For example, we grouped observations by era of building and remodelling, as well as adding a variable to interpret price per square foot of area. We also changed the variable types of some numerical data into characters to further simplify visualisations. 
-
-We then moved on to creating relevant visualisations for our sub questions before modelling and combining these questions to reach our broad conclusions.
+We filtered the dataset to central Ames, Iowa, retained the original variables to minimise bias, and removed one recommended outlier. We simplified variables into meaningful categories, such as construction periods, and developed three sub-questions exploring quality and condition, construction and remodelling periods, and structural characteristics. Finally, we used visualisations to identify patterns and investigate the factors influencing house sale prices. We took effort to avoid removing columns unnecessarily as to avoid a bias in our results and avoiding ignoring important explanatory variables.
 
 # Exploration, Visualisation and Findings 
 
