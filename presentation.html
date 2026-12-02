@@ -80,29 +80,35 @@ decision to filter it out and instead acknowledge the removal of the outlier in 
 &lt;small&gt;The line of best fit is a linear regression model. 
 The formula for this is y = 0.08544x + 27.403. 
 The R-Squared value 0.4616.&lt;/small&gt;
+
 &lt;img src="presentation_files/figure-html/unnamed-chunk-2-1.png" alt="" width="80%" /&gt;
 ---
 ####&lt;small&gt;Point segment Graph&lt;/small&gt; 
 &lt;small&gt;Shows median price  per  squarefoot in each neighbourhood. Buyers pay a relatively high rate per square ft (seems that because small area houses nearby central Ames have a higher sale price per square ft area).&lt;/small&gt;
+
 &lt;img src="presentation_files/figure-html/unnamed-chunk-3-1.png" alt="" width="80%" /&gt;
 
 ---
 ####&lt;small&gt;Subquestion 2: Is the relationship between quality / condition and price negligible or significant?&lt;/small&gt;
 &lt;small&gt;Relationship between House prices,Quality and Condition.Properties rated between 3 and 6 have similar  mdian prices and data distributions.Those rated above 7 sell for more. Houses rated 10 sold for $475,000, compared to just $12,000 for those rated 2.&lt;/small&gt;
+
 &lt;img src="presentation_files/figure-html/unnamed-chunk-4-1.png" alt="" width="80%" /&gt;
 ---
 ####&lt;small&gt;House Price by Quality(and neighbourhood)&lt;/small&gt;
 &lt;small&gt;Two houses in the same neighbourhood of Old Town, with different ratings are sold for very different prices.Crawford and college creek show higher prices than other neighbourhoods where houses had the same quality rating.&lt;/small&gt;
+
 &lt;img src="presentation_files/figure-html/unnamed-chunk-5-1.png" alt="" width="80%" /&gt;
 
 ---
 ####&lt;small&gt;Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more influential at determining sale price?&lt;/small&gt;
 &lt;small&gt;Prices of Houses by Neighbourhood. From thew graph we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range.&lt;/small&gt;
+
 &lt;img src="presentation_files/figure-html/unnamed-chunk-6-1.png" alt="" width="80%" /&gt;
 
 ---
 ####&lt;small&gt;Linear Regression Model&lt;/small&gt;
 &lt;small&gt;A multiple linear regression model has been selected as we aim to analyse both categorical and continuous variables and their inferential relationships.&lt;/small&gt;
+
 
 ```
 ## # A tibble: 16 × 5
@@ -128,131 +134,10 @@ The R-Squared value 0.4616.&lt;/small&gt;
 
 ---
 
-Conclusion
+###Conclusion
+
 Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. Overall, for houses in College Creek and Crawford, their location (neighbourhood) alone appeared to drive up their selling price, while in other neighbourhoods, the factor of quality was more influential in determining their selling prices. 
 ---
-
-## Plot and text
-
-.pull-left[
-- Some text
-- goes here
-]
-.pull-right[
-&lt;img src="presentation_files/figure-html/unnamed-chunk-8-1.png" alt="" width="100%" /&gt;
-]
-
----
-
-# Tables
-
-If you want to generate a table, make sure it is in the HTML format (instead of Markdown or other formats), e.g.,
-
-&lt;table&gt;
- &lt;thead&gt;
-  &lt;tr&gt;
-   &lt;th style="text-align:right;"&gt; Sepal.Length &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Sepal.Width &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Petal.Length &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Petal.Width &lt;/th&gt;
-   &lt;th style="text-align:left;"&gt; Species &lt;/th&gt;
-  &lt;/tr&gt;
- &lt;/thead&gt;
-&lt;tbody&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.1 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.5 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.9 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.0 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.7 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.2 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.3 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 4.6 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.1 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.5 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.0 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.6 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.2 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:right;"&gt; 5.4 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.9 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.7 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 0.4 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; setosa &lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-
----
-
-# Images
-
-&lt;div class="figure" style="text-align: center"&gt;
-&lt;img src="img/edinburgh-castle.jpg" alt="Image credit: Photo by Jörg Angeli on Unsplash." width="55%" /&gt;
-&lt;p class="caption"&gt;Image credit: Photo by Jörg Angeli on Unsplash.&lt;/p&gt;
-&lt;/div&gt;
-
-Or you can also include a full page image. See next slide.
-
----
-
-
-class: inverse, center, middle
-background-image: url(img/edinburgh-castle.jpg)
-background-size: contain
----
-
-# Math Expressions
-
-You can write LaTeX math expressions inside a pair of dollar signs, e.g. &amp;#36;\alpha+\beta$ renders `\(\alpha+\beta\)`. You can use the display style with double dollar signs:
-
-```
-$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$
-```
-
-`$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$`
-
-Limitations:
-
-1. The source code of a LaTeX math expression must be in one line, unless it is inside a pair of double dollar signs, in which case the starting `$$` must appear in the very beginning of a line, followed immediately by a non-space character, and the ending `$$` must be at the end of a line, led by a non-space character;
-
-1. There should not be spaces after the opening `$` or before the closing `$`.
-
-1. Math does not work on the title slide (see [#61](https://github.com/yihui/xaringan/issues/61) for a workaround).
-
----
-
-# Feeling adventurous?
-
-- Want to find out more about `xaringan`? See https://slides.yihui.name/xaringan/#1.
-
-- You are welcome to use the default styling of the slides. In fact, that's what I expect majority of you will do. You will differentiate yourself with the content of your presentation.
-
-- But some of you might want to play around with slide styling. The 
-`xaringanthemer` provides some solutions for this that: https://pkg.garrickadenbuie.com/xaringanthemer.
-
-- And if you want more bells and whistles, there is also `xaringanExtra`: https://pkg.garrickadenbuie.com/xaringanExtra.
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
 <script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>

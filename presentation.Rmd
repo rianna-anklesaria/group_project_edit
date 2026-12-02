@@ -125,6 +125,7 @@ decision to filter it out and instead acknowledge the removal of the outlier in 
 <small>The line of best fit is a linear regression model. 
 The formula for this is y = 0.08544x + 27.403. 
 The R-Squared value 0.4616.</small>
+
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 central_data_with_eras %>%
   ggplot(aes(x = area, y = price_k)) +
@@ -134,11 +135,14 @@ central_data_with_eras %>%
        subtitle = "by Style",
        x = "Area in square feet",
        y = "Price in Thousands $") +
-  theme_minimal()
+  theme_minimal() +
+  theme(plot.title = element_text(size = 10),
+        plot.subtitle = element_text(size = 5))
 ```
 ---
 ####<small>Point segment Graph</small> 
 <small>Shows median price  per  squarefoot in each neighbourhood. Buyers pay a relatively high rate per square ft (seems that because small area houses nearby central Ames have a higher sale price per square ft area).</small>
+
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 ggplot(neighbourhood_price_per_sq_ft, aes(x = reorder(Neighborhood, median_price_per_sq_ft), y = median_price_per_sq_ft)) +
   geom_segment(aes(xend = Neighborhood, y = 0, yend = median_price_per_sq_ft), colour = "orange") +
@@ -149,12 +153,15 @@ ggplot(neighbourhood_price_per_sq_ft, aes(x = reorder(Neighborhood, median_price
     x = "Neighbourhood",
     y = "Median price ($) per square ft(area)"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(plot.title = element_text(size = 10),
+        plot.subtitle = element_text(size = 8))
 ```
 
 ---
 ####<small>Subquestion 2: Is the relationship between quality / condition and price negligible or significant?</small>
 <small>Relationship between House prices,Quality and Condition.Properties rated between 3 and 6 have similar  mdian prices and data distributions.Those rated above 7 sell for more. Houses rated 10 sold for $475,000, compared to just $12,000 for those rated 2.</small>
+
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 central_data_with_eras %>%
   ggplot(aes(x = Overall.Qual, y = price_k, colour = Overall.Cond)) +
@@ -165,11 +172,12 @@ central_data_with_eras %>%
     colour = "Overall Condition Rating"
   ) +
   theme_minimal() +
-  theme(legend.position = "bottom")
+  theme(legend.position = "bottom") 
 ```
 ---
 ####<small>House Price by Quality(and neighbourhood)</small>
 <small>Two houses in the same neighbourhood of Old Town, with different ratings are sold for very different prices.Crawford and college creek show higher prices than other neighbourhoods where houses had the same quality rating.</small>
+
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
    central_data_with_eras %>%
     ggplot(aes(x = Overall.Qual, y = price_k, colour = Neighborhood)) +
@@ -183,6 +191,7 @@ central_data_with_eras %>%
 ---
 ####<small>Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more influential at determining sale price?</small>
 <small>Prices of Houses by Neighbourhood. From thew graph we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range.</small>
+
 ```{r echo=FALSE, fig.height=7, fig.width=7, message=FALSE, warning=FALSE}
 central_data_with_eras %>%
      ggplot(aes(x = Neighborhood, y = price_k)) +
@@ -190,12 +199,15 @@ central_data_with_eras %>%
  labs(title = "Price of Houses by Neighbourhood",
         x = "Neighbourhood",
         y = "Price in Thousands $") +
-   theme_minimal()
+   theme_minimal() +
+   theme(plot.title = element_text(size = 10))
+  
 ```
 
 ---
 ####<small>Linear Regression Model</small>
 <small>A multiple linear regression model has been selected as we aim to analyse both categorical and continuous variables and their inferential relationships.</small>
+
 ```{r echo=FALSE, message=FALSE, warning=FALSE}
 linear_reg() %>%
   set_engine("lm") %>%
@@ -205,81 +217,7 @@ linear_reg() %>%
 
 ---
 
-Conclusion
+###Conclusion
+
 Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. Overall, for houses in College Creek and Crawford, their location (neighbourhood) alone appeared to drive up their selling price, while in other neighbourhoods, the factor of quality was more influential in determining their selling prices. 
 ---
-
-## Plot and text
-
-.pull-left[
-- Some text
-- goes here
-]
-.pull-right[
-```{r warning=FALSE, out.width="100%", fig.width=4, echo=FALSE}
-# see how I changed out.width and fig.width from defaults
-# to make the figure bigger
-ggplot(penguins, aes(x = bill_length_mm, y = species, color = species)) +
-  geom_boxplot() +
-  theme_minimal()
-```
-]
-
----
-
-# Tables
-
-If you want to generate a table, make sure it is in the HTML format (instead of Markdown or other formats), e.g.,
-
-```{r iris-table, echo = FALSE}
-kable(head(iris), format = "html")
-```
-
----
-
-# Images
-
-```{r castle, echo = FALSE, out.width = "55%", fig.align = "center", fig.cap = "Image credit: Photo by Jörg Angeli on Unsplash."}
-include_graphics("img/edinburgh-castle.jpg")
-```
-
-Or you can also include a full page image. See next slide.
-
----
-
-
-class: inverse, center, middle
-background-image: url(img/edinburgh-castle.jpg)
-background-size: contain
----
-
-# Math Expressions
-
-You can write LaTeX math expressions inside a pair of dollar signs, e.g. &#36;\alpha+\beta$ renders $\alpha+\beta$. You can use the display style with double dollar signs:
-
-```
-$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$
-```
-
-$$\bar{X}=\frac{1}{n}\sum_{i=1}^nX_i$$
-
-Limitations:
-
-1. The source code of a LaTeX math expression must be in one line, unless it is inside a pair of double dollar signs, in which case the starting `$$` must appear in the very beginning of a line, followed immediately by a non-space character, and the ending `$$` must be at the end of a line, led by a non-space character;
-
-1. There should not be spaces after the opening `$` or before the closing `$`.
-
-1. Math does not work on the title slide (see [#61](https://github.com/yihui/xaringan/issues/61) for a workaround).
-
----
-
-# Feeling adventurous?
-
-- Want to find out more about `xaringan`? See https://slides.yihui.name/xaringan/#1.
-
-- You are welcome to use the default styling of the slides. In fact, that's what I expect majority of you will do. You will differentiate yourself with the content of your presentation.
-
-- But some of you might want to play around with slide styling. The 
-`xaringanthemer` provides some solutions for this that: https://pkg.garrickadenbuie.com/xaringanthemer.
-
-- And if you want more bells and whistles, there is also `xaringanExtra`: https://pkg.garrickadenbuie.com/xaringanExtra.
