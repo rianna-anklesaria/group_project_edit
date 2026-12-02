@@ -1,5 +1,5 @@
 ---
-title: "Project title"
+title: "Ames House Prices"
 author: "by Team-Name: Hannah, Hannah, Rianna"
 date: "`r Sys.Date()`"
 output: html_document
@@ -63,11 +63,11 @@ neighbourhood_price_per_sq_ft <- central_data_with_eras %>%
 ```
 
 
-## Research Focus 
+# Research Focus 
 
 To determine the strength of correlation between the response variable of house sale price, and various explanatory variables including neighbourhood, size, quality, era and structural features.
 
-## Research Question
+# Research Question
 
 Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more influential at determining sale price? 
 
@@ -79,13 +79,13 @@ Sub questions:
 
 3) Does the period of remodelling and original construction have significant impact on sale price?
 
-## Data
+# Data
 
 De Cock, Dean, "Ames, Iowa: Alternative to the Boston housing data as an end of semester regression project." Journal of Statistics Education 19.3 (2011), Accessed 30th October, 2026, from https://www.openintro.org/data/index.php?data=ames
 
 The data set contains information from the Ames Assessor's Office used in computing assessed values for individual residential properties sold in Ames, IA from 2006 to 2010, consisting of 82 variables and 2930 observations. These variables include the prices of houses sold in Iowa along with properties’ various qualitative and quantitative features. 
 
-## Methodology 
+# Methodology 
 
 Our first step was to clean the data and filter the neighbourhoods into just the central area, which we established using a map and AI to help narrow down an area of focus. We took effort to avoid removing columns unnecessarily as to avoid a bias in our results and avoiding ignoring important explanatory variables.
 
@@ -95,9 +95,9 @@ Following this, we mutated and filtered the overwhelmingly large data to allow f
 
 We then moved on to creating relevant visualisations for our sub questions before modelling and combining these questions to reach our broad conclusions.
 
-## Exploration, Visualisation and Findings 
+# Exploration, Visualisation and Findings 
 
-# Prices of Houses by Neighbourhood 
+## Prices of Houses by Neighbourhood 
 
 From thew graph we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range. Interestingly, Old Town also displays the widest range of prices, containing both the highest and lowest extreme values, suggesting considerable variation in house prices within the neighbourhood.
 
@@ -111,36 +111,14 @@ central_data_with_eras %>%
         y = "Price in Thousands $") +
    theme_minimal()
 
-central_data_with_eras %>%
-  ggplot(aes(x = era_built, y = price_k)) +
-  geom_boxplot(fill = "forestgreen") +
-  labs(title = "Price of Houses by Era Built",
-       x = "Era Built",
-       y = "Price in Thousands $") +
-  theme_minimal() +
-  theme(legend.position = "none")
-
 ```
 
-Graph 2) Prices of houses by Era Remodelled:
-We can see an increasing relationship as median price increases as move closer to recent remodelling.
-The 1980s&1990s and 2000s have no lower extremes, but high ones (1980s and 1990s has highest extreme).
+# Sub Question 1
+
+## House Prices by Area
 
 ```{r echo=FALSE}
-central_data_with_eras %>%
-  ggplot(aes(x = era_remodelled, y = price_k)) +
-  geom_boxplot(fill = "pink") +
-  labs(title = "Price of Houses by Era Remodelled",
-       x = "Era Remodelled",
-       y = "Price in Thousands $") +
-  theme_minimal() +
-  theme(legend.position = "none")
-```
 
-Graph 3 and 4) House Prices by Area(Square Feet):
-The graph shows a positive relationship between house area and sale price, although the considerable spread around the line of best fit suggests that area is not the sole determinant of price. Houses with fewer stories tend to cluster below the line, while some houses with more stories achieve higher prices despite having similar floor areas. 
-
-```{r echo=FALSE}
 central_data_with_eras %>%
   ggplot(aes(x = area, y = price_k)) +
   geom_point(aes(colour = House.Style)) +
@@ -153,19 +131,54 @@ central_data_with_eras %>%
 
 ```
 
-
- 5) Prices of houses by neighbourhood :
-From thew graph we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range. Interestingly, Old Town also displays the widest range of prices, containing both the highest and lowest extreme values, suggesting considerable variation in house prices within the neighbourhood.
+The graph shows a positive relationship between house area and sale price, although there is considerable spread around the line of best fit. Houses with fewer stories tend to cluster below the line, while some houses with more stories achieve higher prices despite having similar floor areas. 
 
 ```{r echo=FALSE}
+
+price_fit <- lm(price_k ~ area, data = central_data_with_eras)
+summary(price_fit)
 
 ```
 
 
-6) Point + segment graph: 
-Shows how much buyers pay for houses purely based on sq feet area in each neighbourhood in central Ames, shows cheapest vs most exp neighbourhood per sq ft neighbourhoods such as College Creek and Crawford both remain near the top in both 1st neighbourhood boxplot AND new graph here, meaning the neighbourhood alone carries significant weight in price. detrminants as buyers pay more for these neighbourhoods even for same area. Neighbourhoods which fell in point segment graph in comparison to initial single price boxplot then these houses only appeared to be priced higher because they had a bigger area (bigger size in gen), instead of the neighbourhood alone adding to price. Neighbourhoods that increased in point segment graph ie Berkside or SWISU) means even though total house prices appear moderate, buyers pay a relatively high rate per square ft (seems that because small area houses nearby central Ames have a higher sale price per square ft area). 
+The line of best fit is a linear regression model. The formula for this is 
+y = 0.08544x + 27.403 
+The R-squared value is 0.4616 suggesting that the model explains around 46% of the variance leaving 54% unexplained. This suggests that area is not the sole determinant of price. 
+
+## Residual plot graph 
 
 ```{r echo=FALSE}
+
+augmented_data <- augment(price_fit)
+ggplot(augmented_data, aes(x = .fitted, y = .resid)) +
+  geom_point() + 
+  geom_hline(yintercept = 0, linetype = "dashed", colour = "red") +
+  labs(
+    title = "Residual plot",
+    x = "Predicted price against Area",
+    y = "Residuals"
+  ) +
+  theme_minimal()
+
+```
+
+The graph shows that the model of house prices versus area does have a relatively linear relationship. The points are fairly randomly scattered around the zero line suggesting other patterns are unlikely to be present and, if it was the focus of a predictive question, it is likely that the model could fairly accurately predict the price of a house based on its area in square footage. 
+
+## Point-Segment: Area per Square Foot graph  + Faceted Scatter Plots
+
+```{r echo=FALSE}
+
+ggplot(neighbourhood_price_per_sq_ft, aes(x = reorder(Neighborhood, median_price_per_sq_ft), y = median_price_per_sq_ft)) +
+  geom_segment(aes(xend = Neighborhood, y = 0, yend = median_price_per_sq_ft), colour = "orange") +
+  geom_point(size = 4, colour = "orange") +
+  labs(
+    title = "Price buyers pay per square foot of area", 
+    subtitle = "Median price per square ft by Neighbourhood",
+    x = "Neighbourhood",
+    y = "Median price ($) per square ft(area)"
+  ) +
+  theme_minimal()
+
 central_data_with_eras %>%
     ggplot(aes(x = area, y = price_k, colour = Neighborhood)) +
     geom_point(size = 0.5) +
@@ -177,20 +190,34 @@ central_data_with_eras %>%
     facet_wrap(~Neighborhood) +
     theme_minimal() +
     theme(legend.position = "none") 
-ggplot(neighbourhood_price_per_sq_ft, aes(x = reorder(Neighborhood, median_price_per_sq_ft), y = median_price_per_sq_ft)) +
-  geom_segment(aes(xend = Neighborhood, y = 0, yend = median_price_per_sq_ft), colour = "orange") +
-  geom_point(size = 4, colour = "orange") +
+
+```
+
+
+The point-segment graph shows how much house buyers in Iowa pay for properties per square foot of area. This shows that neighbourhood, particularly in the case of College Creek and Crawford, do drive up prices of houses as they are paying more for less area. Neighbourhoods that increased in point segment graph such as Berkside or SWISU, means even though total house prices appear moderate, buyers pay a relatively high rate per square ft. Similarly the faceted scatter plots shows that the linear relationship between area and price holds across all neighbourhoods, yet the intercepts for these neighbourhoods are higher showing how these factors are relevant when examined together. 
+
+## Prices with respect to Basement Sizes 
+
+Another explanatory variable that appeared to have somewhat of a correlation is the size of the basement. There is a positive correlation shown through this visualisation however, this should be considered alongside total area, with houses with a larger area also having a larger basement, and therefore is likely not a highly influential variable.
+
+```{r echo=FALSE}
+
+central_data_with_eras %>%
+  ggplot(aes(x = Total.Bsmt.SF, y = price_k, colour = area)) +
+  geom_point() +
   labs(
-    title = "Price buyers pay per square foot of area", 
-    subtitle = "Median price per square ft by Neighbourhood",
-    x = "Neighbourhood",
-    y = "Median price ($) per square ft(area)"
-  ) +
+    title = "Price of Houses By Basement size",
+    x = "Total Basement Area (square ft)",
+    y = "Price in Thousands $", 
+    colour = "Total Area of House") +
   theme_minimal()
 ```
 
 
-7) House Price by Quality of Build and Condition of Maintenance Graphs: 
+# Sub Question 2
+
+## House Prices by Quality of Build and Condition of Maintenance Graphs 
+
 There is a clear positive correlation between a house’s overall quality rating and its selling price. Properties rated between 3 and 6 (out of 10) have relatively similar median prices and data distributions. However, those rated above 7 generally sell for considerably more. Houses rated 10 sold for $475,000, compared with just $12,000 for those rated 2. The relationship is less apparent when considering the house’s overall condition at the time of sale. Median selling prices remain relatively similar across all condition ratings, while the interquartile ranges are considerably wider.
 
 ```{r echo=FALSE}
@@ -226,30 +253,12 @@ central_data_with_eras %>%
   theme_minimal()
 ```
 
+## House Prices, Neighbourhood and Quality
 
-8) Residuals plot graph:
-The graph shows that the model of house prices versus area does have a relatively linear relationship. The points are fairly randomly scattered around the zero line suggesting other patterns are unlikely to be present and, if it was the focus of a predictive question, it is likely that the model could fairly accurately predict the price of a house based on its area in square footage. 
-
-```{r echo=FALSE}
-price_fit <- lm(price_k ~ area, data = central_data_with_eras)
-
-augmented_data <- augment(price_fit)
-ggplot(augmented_data, aes(x = .fitted, y = .resid)) +
-  geom_point() + 
-  geom_hline(yintercept = 0, linetype = "dashed", colour = "red") +
-  labs(
-    title = "Residual plot",
-    x = "Predicted price against Area",
-    y = "Residuals"
-  ) +
-  theme_minimal()
-```
-
-
-9) House Prices By quality by neighbourhood graph:
-A clear relationship is exemplified in this graph as two houses in the same neighbourhood of Old Town, with different ratings are sold for very different prices. However, the hypothesis can still be supported by the evidence within the medium ratings as Crawford and college creek continue to show higher prices than other neighbourhoods where houses had the same quality rating, yet this trend is less clear than the overall correlation between quality and price.
+A clear relationship is exemplified in this graph as two houses in the same neighbourhood of Old Town, with different ratings are sold for very different prices. However, the hypothesis can still be supported by the evidence within the median ratings as Crawford and college creek continue to show higher prices than other neighbourhoods where houses had the same quality rating, yet this trend is less clear than the overall correlation between quality and price.
 
 ```{r echo=FALSE}
+
 central_data_with_eras %>%
     ggplot(aes(x = Overall.Qual, y = price_k, colour = Neighborhood)) +
     geom_boxplot() +
@@ -258,68 +267,101 @@ central_data_with_eras %>%
          x = "Overall Quality Rating",
          y = "Price in Thousands $") +
     theme_minimal() 
+
 ```
 
+# Sub Question 3 
 
+## Price of Houses by Era Built
 
-Linear regression model
+The median of houses built in the Victorian & Gilded age is the lowest but only marginally in comparison to interwar and post war, more prominently in comparison to 20th century & modern. Victorian & gilded age have more significant extreme price variety, while post war has least extreme price variety, 20th century & modern has overall highest median. While there is some relationship here, a less clear pattern has been noted. 
 
-A multiple linear regression model has been selected as we aim to analyse both categorical and continuous variables and their inferential relationships.
-The Positive coefficient of the area estimate suggests that house prices on average are higher for houses with a larger area. Since the P-value for area is very small, this suggests a statistically significant result and that the area is an influential variable on house prices. Birkside has been set as the reference neighbourhood. The large positive coefficients for college creek and Crawford neighbourhoods suggests they have a significantly higher predicted house prices holding area and quality constant. This reinforces the previous claims that these neighbourhoods drive up prices regardless of other factors. However, the other neighbourhoods have higher p-values and coefficients with lower magnitudes, suggesting less statistically significant results. So, for other neighbourhoods in the central area, area and quality are likely more significant. All of the quality coefficients are large and positive, clearly showing that price increases as quality rating improves. The smaller p-values as quality rises suggests increasing statistical significance holding area and neighbourhood constant, reinforcing the highly influential nature of quality in determining house prices.
+```{r echo=FALSE}
 
+central_data_with_eras %>%
+  ggplot(aes(x = era_built, y = price_k)) +
+  geom_boxplot(fill = "forestgreen") +
+  labs(title = "Price of Houses by Era Built",
+       x = "Era Built",
+       y = "Price in Thousands $") +
+  theme_minimal() +
+  theme(legend.position = "none")
 
-```{r}
+```
+
+## Price of houses by Era remodelled 
+
+We can see an increasing relationship as median price increases as move closer to recent remodelling. 
+
+```{r echo=FALSE}
+
+central_data_with_eras %>%
+  ggplot(aes(x = era_remodelled, y = price_k)) +
+  geom_boxplot(fill = "pink") +
+  labs(title = "Price of Houses by Era Remodelled",
+       x = "Era Remodelled",
+       y = "Price in Thousands $") +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+```
+
+# Linear Regression Model 
+
+Following these visualisations and early modelling and exploration we created a multiple linear regression model to more concretely interpret our results. 
+
+```{r echo=TRUE}
+
 linear_reg() %>%
   set_engine("lm") %>%
   fit(price_k ~ area + Neighborhood + Overall.Qual, data = central_data_with_eras) %>%
   tidy()
 
-linear_reg() %>%
-  set_engine("lm") %>%
-  fit(price_k ~ area, data = central_data_with_eras) %>%
-  tidy()
 ```
 
 
-Prices of Houses with Repect to Basement Size:
+A multiple linear regression model has been selected as we aim to analyse both categorical and continuous variables and their inferential relationships.
+The Positive coefficient of the area estimate suggests that house prices on average are higher for houses with a larger area. Since the P-value for area is very small, this suggests a statistically significant result and that the area is an influential variable on house prices. Birkside has been set as the reference neighbourhood. The large positive coefficients for college creek and Crawford neighbourhoods suggests they have a significantly higher predicted house prices holding area and quality constant. This reinforces the previous claims that these neighbourhoods drive up prices regardless of other factors. However, the other neighbourhoods have higher p-values and coefficients with lower magnitudes, suggesting less statistically significant results. So, for other neighbourhoods in the central area, area and quality are likely more significant. All of the quality coefficients are large and positive, clearly showing that price increases as quality rating improves. The smaller p-values as quality rises suggests increasing statistical significance holding area and neighbourhood constant, reinforcing the highly influential nature of quality in determining house prices.
 
-Another possible explanatory variable could be the size of the basement. There is a positive correlation shown through this visualisation however, this should be considered alongside total area of the house and therefore is likley not a highly influential variable.
-
-```{r echo=FALSE}
-central_data_with_eras %>%
-  ggplot(aes(x = Total.Bsmt.SF, y = price_k, colour = area)) +
-  geom_point() +
-  labs(
-    title = "Price of Houses By Basement size",
-    x = "Total Basement Area (square ft)",
-    y = "Price in Thousands $", 
-    colour = "Total Area of House") +
-  theme_minimal()
-```
+# Sub Question Conclusions 
 
 The initial findings suggest that neighbourhood has a considerable influence on house sale prices in Ames, although it is not the only determining factor. Crawford has the highest average sale price, while Old Town has the lowest. College Creek also appears to command relatively higher prices compared with neighbourhoods such as Edwards and Brookside. However, the considerable variation in prices within individual neighbourhoods suggests that other characteristics also contribute to property values.
 
-Findings for sub question 1 "Is the relationship between quality / condition and price negligible or significant?" present that the overall build quality has a strong positive relationship with house sale prices. As the overall quality rating increases, the median sale price also rises. This suggests that buyers place substantial value on properties with better construction and finishing standards.
+Findings for sub question 1: There is a clear positive relationship with between the total living area (square feet) and sale price, indicating that larger properties generally achieve higher market values. However, the considerable spread of observations around the line of best fit suggests that house size alone cannot fully explain differences in property prices. The number of stories also contributes to varying sale prices. Properties with fewer storeys tend to cluster below the line of best fit, whereas some houses with more storeys achieve higher prices despite having similar floor areas. From this we can conclude that comparisons across neighbourhoods suggests that similarly sized houses can achieve different prices depending on their location.
+
+Findings for sub question 2: As the overall quality rating increases, the median sale price also rises. This suggests that buyers place substantial value on properties with better construction and finishing standards.
 In comparison, overall condition appears to have a weaker relationship with sale price. Therefore build quality appears to be a more influential factor than general property condition when determining sale price.
 
-Findings for sub question 2 "Does the period of remodelling and original construction heave great significance on sale price?" present that
-the original construction demonstrates some variation in sale prices. Victorian and Gilded Age properties have the lowest median prices, although their values are only marginally below those of Interwar and Post-war properties. In contrast, 20th-century and modern properties generally achieve higher median sale prices. Victorian and Gilded Age houses also display greater price variation, suggesting that older properties can still achieve considerably different market values. The period of remodelling demonstrates a clearer positive relationship with sale price. Properties remodelled more recently tend to have higher median prices, with houses remodelled during the 1980s, 1990s and 2000s generally achieving higher values than those remodelled in earlier periods. This suggests that modernisation and property improvements may contribute to increased market value.
+Findings for sub question 3: Victorian and Gilded Age properties have the lowest median prices, although their values are only marginally below those of Interwar and Post-war properties. In contrast, 20th-century and modern properties generally achieve higher median sale prices. Victorian and Gilded Age houses also display greater price variation, suggesting that older properties can still achieve considerably different market values. The period of remodelling demonstrates a clearer positive relationship with sale price. Properties remodelled more recently tend to have higher median prices, with houses remodelled during the 1980s, 1990s and 2000s generally achieving higher values than those remodelled in earlier periods. This suggests that modernisation and property improvements may contribute to increased market value.
 
-Findings for sub question 3 "To what extent do structural characteristics play a prominent role in determining sale price in Iowa (e.g. house style and area)" presents that structural characteristics, particularly house area, play an important role in determining sale prices. There is a clear positive relationship with between the total living area (square feet) and sale price, indicating that larger properties generally achieve higher market values. However, the considerable spread of observations around the line of best fit suggests that house size alone cannot fully explain differences in property prices. The number of stories also contributes to varying sale prices. Properties with fewer storeys tend to cluster below the line of best fit, whereas some houses with more storeys achieve higher prices despite having similar floor areas. From this we can conclude that comparisons across neighbourhoods suggests that similarly sized houses can achieve different prices depending on their location.
+# Conclusion
 
-Ethical Considerations
+To conclude, from our extensive analysis across various neighbourhoods, we can detrmine that overall quality can be considered the largest factor in influencing prices of houses sold in central Ames, Iowa between 2006-2010. Thus, subsequently, quality is likely to be a prominent determinant when predicting which houses will receive a higher selling price. Interestingly, our inital hypothesis of believing neighbourhood played a signifcant role in driving up sale prices is not entirely to be neglected or discarded, as within 2 dominant neighbourhoods: College Creek and Crawford, the selling prices were notably larger than that of other neighbourhoods when holding quality and house area roughly equal. In turn, suggesting that for these 2 specific neighbourhoods the location itself forces a higher selling price irrespective of quality, area, period of remodel and period built. Our visualisations and models support this general conclusion as “Prices buyers pay per sq ft area” demonstrates that houses in Crawford and College Creek buyers pay more in these locations for the same square footage of area. In addition, the positive relationship between overall quality and selling price as found in “House Price by Quality of Build and Condition of Maintenance Graphs” suggests that a property's condition at the time of sale has limited influence on its selling price. When considering both factors together, a positive linear relationship is evident between overall quality and selling price. However, condition continues to have only a marginal effect on either the quality rating or the price. This suggests that a property's condition at the time of sale has limited influence on its selling price. When considering both factors together, a positive linear relationship is evident between overall quality and selling price. This reflects a clear relationship between quality and price of houses regardless of neighbourhood, suggesting potentially that quality rating is a more influential factor in determining prices. However, there is some evidence that continues to support the hypothesis that neighbourhood is highly influential due to the fact that evidence within the medium ratings of the “House Prices by Quality by Neighbourhood graphs“ confirm the idea that certain neighbourhoods like Crawford and college creek continue to show higher prices than other neighbourhoods despite identical individual house quality rating. Although, this trend between neighbourhood and price irrespective of quality is less evident than the general link between quality and selling price. Furthermore, the results from the linear regression model suggest that property size and quality are important predictors of house prices, while the influence of neighbourhood varies depending on location. House area has a positive relationship with price, while higher quality properties generally achieve higher sale prices. Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. The period of remodelling demonstrates an obvious but not exaggerated or particularly noteworthy relationship with sale price. Additionally, basement size is a valuable factor to consider as it appears those houses with larger basements (sq feet) are more expensive, this must be considered with caution though as this will likely to contribute to overall size (area), the factor discussed in detail above. 
+
+# Discussion
+
+## Ethical Considerations 
 
 "There are 5 observations that an instructor may wish to remove from the data set before giving it to students (a plot of SALE PRICE versus GR LIV AREA will indicate them quickly). Three of them are true outliers (Partial Sales that likely don’t represent actual market values) and two of them are simply unusual sales (very large houses priced relatively appropriately). I would recommend removing any houses with more than 4000 square feet from the data set (which eliminates these 5 unusual observations) before assigning it to students."
 
-AI disclaimer
+## Advantages and limitations of the Investigation 
+
+Advantages: conclusions were backed up by multiple visualistaions and models 
+Limitations: could have modelled other, less significant variables to still see thair significance 
+
+# AI Disclaimer 
 
 We used ChatGPT to suggest further steps in our project, to suggest any additional models or visualisations that could help to aid or support our existing conclusions and hypotheses. This helped us to brainstorm ideas before selecting models and creating the ones we felt were most appropriate for our question.
 
-We used ChatGPT to verify our code when we encountered errors or merge conflicts to help us move forward in our project. 
+We used ChatGPT to verify our code when we encountered errors or merge conflicts to help us move forward in our project.
 
-Final Conclusion
+# References
 
-To conclude, from our extensive analysis across various neighbourhoods, we can detrmine that overall quality can be considered the largest factor in influencing prices of houses sold in central Ames, Iowa between 2006-2010. Thus, subsequently, quality is likely to be a prominent determinant when predicting which houses will receive a higher selling price. Interestingly, our inital hypothesis of believing neighbourhood played a signifcant role in driving up sale prices is not entirely to be neglected or discarded, as within 2 dominant neighbourhoods: College Creek and Crawford, the selling prices were notably larger than that of other neighbourhoods when holding quality and house area roughly equal. In turn, suggesting that for these 2 specific neighbourhoods the location itself forces a higher selling price irrespective of quality, area, period of remodel and period built. Our visualisations and models support this general conclusion as “Prices buyers pay per sq ft area” demonstrates that houses in Crawford and College Creek buyers pay more in these locations for the same square footage of area. In addition, the positive relationship between overall quality and selling price as found in “House Price by Quality of Build and Condition of Maintenance Graphs” suggests that a property's condition at the time of sale has limited influence on its selling price. When considering both factors together, a positive linear relationship is evident between overall quality and selling price. However, condition continues to have only a marginal effect on either the quality rating or the price. This suggests that a property's condition at the time of sale has limited influence on its selling price. When considering both factors together, a positive linear relationship is evident between overall quality and selling price. This reflects a clear relationship between quality and price of houses regardless of neighbourhood, suggesting potentially that quality rating is a more influential factor in determining prices. However, there is some evidence that continues to support the hypothesis that neighbourhood is highly influential due to the fact that evidence within the medium ratings of the “House Prices by Quality by Neighbourhood graphs“ confirm the idea that certain neighbourhoods like Crawford and college creek continue to show higher prices than other neighbourhoods despite identical individual house quality rating. Although, this trend between neighbourhood and price irrespective of quality is less evident than the general link between quality and selling price. Furthermore, the results from the linear regression model suggest that property size and quality are important predictors of house prices, while the influence of neighbourhood varies depending on location. House area has a positive relationship with price, while higher quality properties generally achieve higher sale prices. Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. The period of remodelling demonstrates an obvious but not exaggerated or particularly noteworthy relationship with sale price. Additionally, basement size is a valuable factor to consider as it appears those houses with larger basements (sq feet) are more expensive, this must be considered with caution though as this will likely to contribute to overall size (area), the factor discussed in detail above. 
+Primary Source: De Cock, Dean, "Ames, Iowa: Alternative to the Boston housing data as an end of semester regression project." Journal of Statistics Education 19.3 (2011), Accessed 30th October, 2026, from https://www.openintro.org/data/index.php?data=ames
+
+Secondary Sources: 
+1) Ames, Iowa Assessor’s Office, “Ames Iowa: Alternative to the Boston Housing Data Set, Ames”, Accessed 30th October, 2026, from https://jse.amstat.org/v19n3/decock/DataDocumentation.txt
+2) Block One Ames, “Things to do in Ames”, Accessed: 30th October, 2026, from https://blockoneames.com/neighborhood/
 
 
 
@@ -335,20 +377,4 @@ The addin will ignore code chunks and only count the words in prose. If you don'
 
 You can also load your data here and present any analysis results / plots.
 Make sure to hide your code with  `echo = FALSE` unless the point you are trying to make is about the code itself, in which case you should show your code.
-
-
-
-
-
-
-
-
-
-
-## References
-
-Primary Source: De Cock, Dean, "Ames, Iowa: Alternative to the Boston housing data as an end of semester regression project." Journal of Statistics Education 19.3 (2011), Accessed 30th October, 2026, from https://www.openintro.org/data/index.php?data=ames
-
-Secondary Source: 1) Ames, Iowa Assessor’s Office, “Ames Iowa: Alternative to the Boston Housing Data Set, Ames”, Accessed 30th October, 2026, from https://jse.amstat.org/v19n3/decock/DataDocumentation.txt
-					        2) Block One Ames, “Things to do in Ames”, Accessed: 30th October, 2026, from https://blockoneames.com/neighborhood/
 
