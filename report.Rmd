@@ -1,6 +1,6 @@
- ---
+---
 title: "Ames House Prices"
-author: "by Team-Name: Hannah, Hannah, Rianna"
+author: "Group 7: Hannah, Hannah, Rianna"
 date: "`r Sys.Date()`"
 output: html_document
 ---
