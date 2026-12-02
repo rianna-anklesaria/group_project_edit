@@ -93,7 +93,7 @@ We filtered the dataset to central Ames, Iowa, retained the original variables t
 
 ## Prices of Houses by Neighbourhood 
 
-From thew graph we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range. Interestingly, Old Town also displays the widest range of prices, containing both the highest and lowest extreme values, suggesting considerable variation in house prices within the neighbourhood.
+Here we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range. Interestingly, Old Town also displays the widest range of prices, containing highest and lowest extreme values, suggesting considerable variation in house prices within the neighbourhood.
 
 ```{r echo=FALSE}
 
@@ -188,7 +188,7 @@ central_data_with_eras %>%
 ```
 
 
-The point-segment graph shows how much house buyers in Iowa pay for properties per square foot of area. This shows that neighbourhood, particularly in the case of College Creek and Crawford, do drive up prices of houses as they are paying more for less area. Neighbourhoods that increased in point segment graph such as Berkside or SWISU, means even though total house prices appear moderate, buyers pay a relatively high rate per square ft. Similarly the faceted scatter plots shows that the linear relationship between area and price holds across all neighbourhoods, yet the intercepts for these neighbourhoods are higher showing how these factors are relevant when examined together. 
+The point-segment graph shows how much house buyers pay for properties per square foot of area. This shows that neighbourhood, particularly in the case of College Creek and Crawford, do drive up prices of houses as they are paying more for less area. Neighbourhoods that increased in point segment graph such as Berkside or SWISU, means even though total house prices appear moderate, buyers pay a relatively high rate per square ft. Similarly the faceted scatter plots shows that the linear relationship between area and price holds across all neighbourhoods, yet the intercepts for these neighbourhoods are higher showing how these factors are relevant when examined together. 
 
 ## Prices with respect to Basement Sizes 
 
