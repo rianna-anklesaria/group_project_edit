@@ -15,14 +15,6 @@ output:
       countIncrementalSlides: 
       
 ---
-```{r}
-```{css , echo = FALSE}
-.navy-code .remark-code,
-.navy-code .remark-code*,
-.navy-code .remark-inline-code{
-  colour:navy !important;
-}
-```
 
 ```{r install-package, include = FALSE, eval = FALSE}
 # Copy and paste the following code into your console to download and install
