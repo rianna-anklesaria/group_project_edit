@@ -230,6 +230,9 @@ linear_reg() %>%
 ###Conclusion
 
 Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. Overall, for houses in College Creek and Crawford, their location (neighbourhood) alone appeared to drive up their selling price, while in other neighbourhoods, the factor of quality was more influential in determining their selling prices.
+```{r echo=FALSE}
+include_graphics("img/skyline.jpg")
+```
 
 
 
