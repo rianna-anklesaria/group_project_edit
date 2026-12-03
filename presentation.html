@@ -4,7 +4,7 @@
     <title>Ames House Prices</title>
     <meta charset="utf-8" />
     <meta name="author" content="Hannah Ladbrook, Hannah Rae, Rianna Anklesaria" />
-    <meta name="date" content="2026-12-02" />
+    <meta name="date" content="2026-12-03" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link rel="stylesheet" href="xaringan-themer.css" type="text/css" />
   </head>
@@ -25,7 +25,7 @@ class: center, middle, inverse, title-slide
 ### University of Edinburgh
 ]
 .date[
-### 2026-12-02
+### 2026-12-03
 ]
 
 ---
@@ -42,24 +42,28 @@ class: center, middle, inverse, title-slide
 
 
 
+##Data Description
+&lt;small&gt;Dataset: Ames Housing Data (collected between 2006-2010)  
 
-#Data Description
-Dataset: Ames Housing Data (collected between 2006-2010)
 Time period: 1890–2010
+
 Size: 2,930 observations and 82 variables
-Data includes: Sale prices, residential areas, basement quality, house size, number of stories 
-and overall quality
+
+Data includes: Sale prices, residential areas, basement quality, house size, number of stories and overall quality 
+
 Variable types: Both qualitative and quantitative
-Purpose: To investigate the factors influencing house sale prices in central Ames, Iowa
 
-#Research Question 
+Purpose: To investigate the factors influencing house sale prices in central Ames, Iowa&lt;/small&gt;
 
-Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more
+##Research Question 
+
+&lt;small&gt;Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more
 influential at determining sale price?
 
 1) To what extent do structural characteristics play a prominent role in determining sale price in
 Iowa (e.g. house style and area)?
-2) Is the relationship between quality / condition and price negligible or significant?
+
+2) Is the relationship between quality / condition and price negligible or significant?&lt;/small&gt;
 
 ---
 #Initial Explorartion
@@ -77,9 +81,9 @@ upon inspection we found that there was only 1 outlier in our specific area of f
 decision to filter it out and instead acknowledge the removal of the outlier in our ethics 
 ---
 ###&lt;small&gt;Subquestion 1: To what extent do structural characteristics play a prominent role in determining sale price in Iowa?&lt;/small&gt;
-&lt;small&gt;The line of best fit is a linear regression model. 
+&lt;small&gt;The line of best fit is a linear regression model. Showing a Positive change between area and sale price.
 The formula for this is y = 0.08544x + 27.403. 
-The R-Squared value 0.4616.&lt;/small&gt;
+The R-Squared value 0.4616 suggesting that the model explains 46% of the variance leaving the rest unexplained.&lt;/small&gt;
 
 &lt;img src="presentation_files/figure-html/unnamed-chunk-2-1.png" alt="" width="65%" style="display: block; margin: auto;" /&gt;
 ---
