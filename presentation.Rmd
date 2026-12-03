@@ -216,7 +216,7 @@ central_data_with_eras %>%
         plot.subtitle = element_text(size = 8))
 ```
 ---
-### <small>House Price by Quality(and neighbourhood)</small>
+### <small>House Price by Quality and neighbourhood</small>
 <small>Two houses in the same neighbourhood of Old Town, with different ratings are sold for very different prices.Crawford and college creek show higher prices than other neighbourhoods where houses had the same quality rating.</small>
 
 ```{r echo=FALSE, fig.height=3, fig.width=8, out.width="65%", fig.align='center', message=FALSE, warning=FALSE}
