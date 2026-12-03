@@ -54,17 +54,19 @@ class: center, middle, inverse, title-slide
 
 
 # Data Description
-Dataset: Ames Housing Data (collected between 2006-2010)  
+What is our data?
+- Dataset: Ames Housing Data (collected between 2006-2010) 
 
-Time period: 1890–2010
+- Time period of construction: 1890–2010
 
-Size: 2,930 observations and 82 variables
+- Size: 2,930 observations and 82 variables
 
-Data includes: Sale prices, residential areas, basement quality, house size, number of stories and overall quality 
+- Data includes: Sale prices, residential areas, basement quality, house size, number of stories and overall quality 
 
-Variable types: Both qualitative and quantitative
+- Variable types: Both qualitative and quantitative
 
-Purpose: To investigate the factors influencing house sale prices in central Ames, Iowa
+What was our purpose? 
+- To investigate the factors influencing house sale prices in central Ames, Iowa
 
 ---
 # Research Question 
@@ -80,61 +82,72 @@ Iowa (e.g. house style and area)?
 
 
 # Initial Explorartion
-We started by creating visual analysis of different factors which seems influential and effected house prices. Later determining it is not as influential. Such as basement quality, period of remiodelling and period built.
+- We started by creating visual analysis of different factors which seems influential and effected house prices, later determining it is not as influential, such as basement quality, period of remodelling and period built
 ---
 # Research Methodology 
-We filtered the dataset to central Ames, Iowa
-Retained original variables to minimise bias
-Removed one recommended outlier
-Grouped variables into meaningful categories (e.g. construction periods)
-Developed two sub-questions on quality, construction periods and structural characteristics
-Used visualisations to identify patterns and investigate factors influencing sale prices
-It was recommended by the researcher of the dataset that we remove 5 outliers from the dataset for the purpose of investigation but for the purpose of presentation it said to avoid deleting entries unecessarily without addressing them
-upon inspection we found that there was only 1 outlier in our specific area of focus so we made the
-decision to filter it out and instead acknowledge the removal of the outlier in our ethics
+
+What was our process?
+- We filtered the dataset to central Ames, Iowa
+
+- Grouped variables into meaningful categories (e.g. construction periods)
+
+- Developed sub-questions
+
+What were our ethical considerations?
+- Retained original variables to minimise bias
+
+- Removed one recommended outlier
+
 ---
 ### &lt;small&gt;Subquestion 1: To what extent do structural characteristics play a prominent role in determining sale price in Iowa?&lt;/small&gt;
-&lt;small&gt;The line of best fit is a linear regression model. Showing a Positive change between area and sale price.
+&lt;small&gt;
+- The line of best fit is a linear regression model, showing a Positive change between area and sale price
 
-The formula for this is y = 0.08544x + 27.403. 
+- The formula for this is y = 0.08544x + 27.403
 
-The R-Squared value 0.4616 suggesting that the model explains 46% of the variance leaving the rest unexplained.&lt;/small&gt;
+- The R-Squared value 0.4616 suggesting that the model explains 46% of the variance leaving the rest unexplained &lt;/small&gt;
 
 &lt;img src="presentation_files/figure-html/unnamed-chunk-3-1.png" alt="" width="52%" style="display: block; margin: auto;" /&gt;
 ---
 
 ### &lt;small&gt; Residual Plot&lt;/small&gt;
-&lt;small&gt;The graph shows that the model of house prices versus area does have a relatively linear relationship. The points are fairly randomly scattered around the zero line suggesting other patterns are unlikely to be present and, if it was the focus of a predictive question, it is likely that the model could fairly accurately predict the price of a house based on its area in square footage.&lt;/small&gt;
+&lt;small&gt; 
+- The graph shows that the model of house prices versus area does have a relatively linear relationship, the points are fairly randomly scattered around the zero line suggesting other patterns are unlikely to be present and, if it was the focus of a predictive question, it is likely that the model could fairly accurately predict the price of a house based on its area in square footage &lt;/small&gt;
 
 &lt;img src="img/plot.png" alt="" width="65%" style="display: block; margin: auto;" /&gt;
 
 
 ---
 ### &lt;small&gt;Point Segment Graph&lt;/small&gt; 
-&lt;small&gt;Shows median price  per  squarefoot in each neighbourhood. Buyers pay a relatively high rate per square ft (seems that because small area houses nearby central Ames have a higher sale price per square ft area).&lt;/small&gt;
+&lt;small&gt; 
+- Shows median price  per  squarefoot in each neighbourhood, buyers pay a relatively high rate per square ft (it seems that because small area houses nearby central Ames have a higher sale price per square ft area) &lt;/small&gt;
 
 &lt;img src="presentation_files/figure-html/unnamed-chunk-5-1.png" alt="" width="65%" style="display: block; margin: auto;" /&gt;
 
 ---
 ### &lt;small&gt;Subquestion 2: Is the relationship between quality / condition and price negligible or significant?&lt;/small&gt;
-&lt;small&gt;Relationship between House prices,Quality and Condition.Properties rated between 3 and 6 have similar  mdian prices and data distributions.Those rated above 7 sell for more. Houses rated 10 sold for $475,000, compared to just $12,000 for those rated 2.&lt;/small&gt;
+&lt;small&gt; 
+- Relationship between house prices, quality and Condition, properties rated between 3 and 6 have similar  median prices and data distributions, those rated above 7 sell for more, houses rated 10 sold for $475,000, compared to just $12,000 for those rated 2 &lt;/small&gt;
 
-&lt;img src="presentation_files/figure-html/unnamed-chunk-6-1.png" alt="" width="65%" style="display: block; margin: auto;" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-6-1.png" alt="" width="60%" style="display: block; margin: auto;" /&gt;
 ---
 ### &lt;small&gt;House Price by Quality and neighbourhood&lt;/small&gt;
-&lt;small&gt;Two houses in the same neighbourhood of Old Town, with different ratings are sold for very different prices.Crawford and college creek show higher prices than other neighbourhoods where houses had the same quality rating.&lt;/small&gt;
+&lt;small&gt; 
+- Two houses in the same neighbourhood of Old Town, with different ratings are sold for very different prices, Crawford and College Creek show higher prices than other neighbourhoods where houses had the same quality rating &lt;/small&gt;
 
 &lt;img src="presentation_files/figure-html/unnamed-chunk-7-1.png" alt="" width="65%" style="display: block; margin: auto;" /&gt;
 
 ---
 ### &lt;small&gt;Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more influential at determining sale price?&lt;/small&gt;
-&lt;small&gt;Prices of Houses by Neighbourhood. From thew graph we can see Crawford has the highest average house price, whereas Old Town has the lowest. Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range.&lt;/small&gt;
+&lt;small&gt; 
+- Prices of Houses by neighbourhood, from the graph, we can see that Crawford has the highest average house price, whereas Old Town has the lowest, Edwards, IDOTRR, SWISU and Brookside have relatively similar average prices, clustering within the $100,000–$150,000 range &lt;/small&gt;
 
-&lt;img src="presentation_files/figure-html/unnamed-chunk-8-1.png" alt="" width="60%" style="display: block; margin: auto;" /&gt;
+&lt;img src="presentation_files/figure-html/unnamed-chunk-8-1.png" alt="" width="55%" style="display: block; margin: auto;" /&gt;
 
 ---
 ### &lt;small&gt;Linear Regression Model&lt;/small&gt;
-&lt;small&gt;A multiple linear regression model has been selected as we aim to analyse both categorical and continuous variables and their inferential relationships.&lt;/small&gt;
+&lt;small&gt; 
+- A multiple linear regression model has been selected as we aim to analyse both categorical and continuous variables and their inferential relationships &lt;/small&gt;
 
 
 ```
@@ -163,10 +176,22 @@ The R-Squared value 0.4616 suggesting that the model explains 46% of the varianc
 
 ### Conclusion
 
-Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants. Overall, for houses in College Creek and Crawford, their location (neighbourhood) alone appeared to drive up their selling price, while in other neighbourhoods, the factor of quality was more influential in determining their selling prices.
+&lt;small&gt; Overall, what factors did we consider?
+- Structural characteristics (style, basement, area)
+- Period of remodelling and period built
+- Overall quality and condition
+- Neighbourhood 
+
+What are our findings?
+- Overall, for houses in College Creek and Crawford, their location (neighbourhood) alone appeared to drive up their selling price, while in other neighbourhoods, the factor of quality was more influential in determining their selling prices
+- Therefore, although neighbourhood contributes to differences in property values, structural characteristics and property quality are also important determinants
+
+What would we do differently?
+- If we had more time, we would carry out further cross validation to strengthen our findings in relationships
+&lt;/small&gt;
 
 
-&lt;img src="img/skyline.jpg" alt="" width="80%" style="display: block; margin: auto;" /&gt;
+&lt;img src="img/skyline.jpg" alt="" width="40%" style="display: block; margin: auto;" /&gt;
 
 
 
