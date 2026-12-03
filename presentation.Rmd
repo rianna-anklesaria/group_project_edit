@@ -12,13 +12,14 @@ output:
       ratio: "16:9"
       highlightStyle: github
       highlightLines: true
-      countIncrementalSlides: 
+      countIncrementalSlides: false
 ---   
 ```{r install-package, include = FALSE, eval = FALSE}
 # Copy and paste the following code into your console to download and install
 # the `xaringan` package that contains all of the code which allows you 
 # to create presentation slides in Rmarkdown
 install.packages('xaringan')
+
 ```
 
 ```{r load-packages, include = FALSE}
@@ -30,14 +31,25 @@ library(knitr)
 library(xaringanthemer)
 library(patchwork)
 library(xaringanExtra)
-```
+
+style_mono_light(
+  base_color = "#1F4257",
+  background_color = "#BBD9EE",
+  outfile = "xaringan-themer.css"
+)
 ```
 
 ```{r xaringan-animate, echo = FALSE}
 xaringanExtra::use_animate_all("fade")
 ```
-
-```
+<style>
+.remark-slide-content {
+  background-color: #BBD9EE !important;
+}
+.title-slide {
+  background-color: #1F4257 !important;
+}
+</style>
 
 ```{r setup, include=FALSE}
 # For better figure resolution
