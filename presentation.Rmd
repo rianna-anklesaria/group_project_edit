@@ -91,7 +91,6 @@ style_xaringan(
   title_slide_background_image = "https://static.vecteezy.com/system/resources/thumbnails/011/020/224/small_2x/abstract-dark-blue-modern-business-background-illustration-design-for-presentation-banner-cover-web-flyer-card-poster-wallpaper-texture-slide-magazine-and-powerpoint-free-vector.jpg"
 )
 ```
-
 ## Data Description
 <small>Dataset: Ames Housing Data (collected between 2006-2010)  
 
@@ -104,7 +103,7 @@ Data includes: Sale prices, residential areas, basement quality, house size, num
 Variable types: Both qualitative and quantitative
 
 Purpose: To investigate the factors influencing house sale prices in central Ames, Iowa</small>
----
+
 ## Research Question 
 
 <small>Does neighbourhood drive up sale prices in the central area of Ames, Iowa or are other factors more
@@ -115,10 +114,11 @@ Iowa (e.g. house style and area)?
 
 2) Is the relationship between quality / condition and price negligible or significant?</small>
 
+---
 
 ## Initial Explorartion
 <small>We started by creating visual analysis of different factors which seems influential and effected house prices. Later determining it is not as influential. Such as basement quality, period of remiodelling and period built.</small>
----
+
 ## Research Methodology 
 <small>We filtered the dataset to central Ames, Iowa
 Retained original variables to minimise bias
