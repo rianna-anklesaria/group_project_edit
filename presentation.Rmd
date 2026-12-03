@@ -13,16 +13,13 @@ output:
       highlightStyle: github
       highlightLines: true
       countIncrementalSlides: 
-      
----
-
+---   
 ```{r install-package, include = FALSE, eval = FALSE}
 # Copy and paste the following code into your console to download and install
 # the `xaringan` package that contains all of the code which allows you 
 # to create presentation slides in Rmarkdown
 install.packages('xaringan')
 ```
-
 
 ```{r load-packages, include = FALSE}
 # Add any additional packages you need to this chunk
@@ -140,7 +137,7 @@ The formula for this is y = 0.08544x + 27.403.
 
 The R-Squared value 0.4616 suggesting that the model explains 46% of the variance leaving the rest unexplained.</small>
 
-```{r echo=FALSE, fig.height=3, fig.width=8, out.width="65%", fig.align='center', message=FALSE, warning=FALSE}
+```{r echo=FALSE, fig.height=3, fig.width=8, out.width="52%", fig.align='center', message=FALSE, warning=FALSE}
 central_data_with_eras %>%
   ggplot(aes(x = area, y = price_k)) +
   geom_point(aes(colour = House.Style)) +
