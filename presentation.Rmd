@@ -289,10 +289,11 @@ What are our findings?
 
 What would we do differently?
 - If we had more time, we would carry out further cross validation to strengthen our findings in relationships
+- Expand our analysis to wider Ames to see if our predictions still hold as training and testing data
 </small>
 
 
-```{r echo=FALSE, out.width="40%", fig.align='center'}
+```{r echo=FALSE, out.width="35%", fig.align='center'}
 include_graphics("img/skyline.jpg")
 ```
 
