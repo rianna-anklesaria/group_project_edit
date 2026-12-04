@@ -319,18 +319,15 @@ The Positive coefficient of the area estimate suggests that house prices on aver
 
 # Conclusion
 
-Overall quality is the strongest factor in influencing house prices in Central Ames, Iowa, between 2006 and 2010. Price grows alongside quality rating across neighbourhoods, whereas condition displays only a marginal impact. Nonetheless, neighbourhood is still vital; Crawford has the highest median price, and College Creek also shows elevated prices compared to others, suggesting that selling prices for houses in these two areas are influenced largely by their neighbourhood. However, this influence is weaker overall than the quality-price effect. House area is also a strong indicator of sale price, though area alone does not justify price differences. Recent remodelling is associated with higher prices, but only minimally in comparison to others outlined. Ultimately, structural characteristics, particularly quality and area, are more reliable predictors of sale prices than neighbourhood itself.
+Overall quality is the strongest factor in influencing house prices in Central Ames, Iowa, between 2006 and 2010. Price grows alongside quality rating across neighbourhoods, whereas condition displays only a marginal impact. Nonetheless, neighbourhood is still vital; Crawford has the highest median price, and College Creek also shows elevated prices compared to others, suggesting that selling prices for houses in these two areas are influenced largely by their neighbourhood. However, this influence is weaker overall than the quality-price effect. House area is also a strong indicator of sale price, though area alone does not justify price differences. Recent remodelling does suggest higher prices, but only minimally compared to the others outlined. Ultimately, structural characteristics, particularly quality and area, are more reliable predictors of sale prices than neighbourhood itself.
 
-# Discussion
 
 ## Ethical Considerations 
 
-"There are 5 observations that an instructor may wish to remove from the data set before giving it to students (a plot of SALE PRICE versus GR LIV AREA will indicate them quickly). Three of them are true outliers (Partial Sales that likely don’t represent actual market values) and two of them are simply unusual sales (very large houses priced relatively appropriately). I would recommend removing any houses with more than 4000 square feet from the data set (which eliminates these 5 unusual observations) before assigning it to students."
+We retained original variables to minimise bias and avoid eliminating potential factors. 
+As per the recommendation of the researcher, we removed one recommended outlier as only a single outlier remained in our sepcific filtered area of focus. Instead, choosing just to acknowledge this in our presentation rather than failing to remove it and potentially hindering our results/ findings. 
+In the future, we would expand our analysis to wider Ames to see if our predictions still hold as training and testing data to strengthen the relationships we found.
 
-## Advantages and limitations of the Investigation 
-
-Advantages: conclusions were backed up by multiple visualistaions and models 
-Limitations: could have modelled other, less significant variables to still see thair significance 
 
 # AI Disclaimer 
 
