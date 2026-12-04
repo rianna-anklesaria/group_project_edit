@@ -111,7 +111,7 @@ central_data_with_eras %>%
 
 ## House Prices by Area
 
-```{r echo=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE}
 
 central_data_with_eras %>%
   ggplot(aes(x = area, y = price_k)) +
@@ -160,7 +160,7 @@ The graph shows that the model of house prices versus area does have a relativel
 
 ## Point-Segment: Area per Square Foot graph  + Faceted Scatter Plots
 
-```{r echo=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE}
 
 ggplot(neighbourhood_price_per_sq_ft, aes(x = reorder(Neighborhood, median_price_per_sq_ft), y = median_price_per_sq_ft)) +
   geom_segment(aes(xend = Neighborhood, y = 0, yend = median_price_per_sq_ft), colour = "orange") +
